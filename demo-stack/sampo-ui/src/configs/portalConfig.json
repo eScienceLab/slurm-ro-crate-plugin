@@ -3,11 +3,7 @@
     "rootUrl": "",
     "perspectives": {
         "searchPerspectives": [
-            "perspective1",
-            "perspective2",
-            "perspective3",
-            "perspective4",
-            "fullTextSearch"
+            "jobs"
         ],
         "onlyInstancePages": [
             "manuscripts",

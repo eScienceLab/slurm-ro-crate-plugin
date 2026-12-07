@@ -191,6 +191,16 @@
         }
       }
     },
+    "jobs": {
+      "label": "Jobs",
+      "shortDescription": "Slurm jobs and their RO-Crate metadata.",
+      "properties": {
+        "identifier": { "label": "Job ID" },
+        "name": { "label": "Name" },
+        "startTime": { "label": "Start time" },
+        "endTime": { "label": "End time" }
+      }
+    },
     "perspective2": {
       "label": "Perspective 2",
       "facetResultsType": "manuscripts",

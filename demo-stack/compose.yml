@@ -1,3 +1,7 @@
+secrets:
+  fuseki_admin_password:
+    file: ./fuseki_admin_password.txt
+
 services:
   slurm:
     build:
@@ -9,6 +13,8 @@ services:
     hostname: slurmctl
     container_name: slurm-ro-crate-demo
     init: true
+    secrets:
+      - fuseki_admin_password
     volumes:
       - mysql_store:/var/lib/mysql
       - slurm_logs:/var/log/slurm
@@ -25,6 +31,17 @@ services:
       - ./fusekiConfig.ttl:/fuseki/config.ttl
     ports:
       - "3030:3030"
+
+  sampo-ui:
+    build:
+      context: ./sampo-ui
+      args:
+        API_URL: http://localhost:3006/api/v1
+    depends_on:
+      - fuseki
+    ports:
+      - "3006:3001"
+      
 volumes:
   mysql_store:
   slurm_logs:

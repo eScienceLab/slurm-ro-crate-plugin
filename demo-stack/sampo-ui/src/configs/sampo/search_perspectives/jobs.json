@@ -1,0 +1,34 @@
+{
+    "id": "jobs",
+    "endpoint": {
+        "url": "http://fuseki:3030/ds/sparql",
+        "useAuth": false,
+        "prefixesFile": "SparqlQueriesPrefixes.js"
+    },
+    "sparqlQueriesFile": "SparqlQueriesJobs.js",
+    "facetClass": "sch:CreateAction",
+    "searchMode": "faceted-search",
+    "defaultActiveFacets": [],
+    "defaultTab": "table",
+    "resultClasses": {
+        "jobs": {
+            "paginatedResultsConfig": {
+                "tabID": 0,
+                "component": "ResultTable",
+                "tabPath": "table",
+                "tabIcon": "CalendarViewDay",
+                "propertiesQueryBlock": "jobProperties",
+                "pagesize": 20,
+                "sortBy": null,
+                "sortDirection": null
+            }
+        }
+    },
+    "properties": [
+        { "id": "identifier", "valueType": "object", "sortValues": true, "numberedList": false },
+        { "id": "name", "valueType": "object", "sortValues": true, "numberedList": false, "minWidth": 250 },
+        { "id": "startTime", "valueType": "object", "sortValues": true, "numberedList": false },
+        { "id": "endTime", "valueType": "object", "sortValues": true, "numberedList": false }
+    ],
+    "facets": {}
+}

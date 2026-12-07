@@ -4,7 +4,9 @@ FROM giovtorres/slurm-docker:${SLURM_VERSION}-rl${ROCKY_VERSION}
 
 RUN dnf -y install cmake gcc-c++ curl && dnf clean all
 
-COPY . /usr/local/src/slurm-ro-crate-plugin
+COPY ./lib /usr/local/src/slurm-ro-crate-plugin/lib
+COPY ./CMakeLists.txt /usr/local/src/slurm-ro-crate-plugin
+COPY ./slurm-ro-crate-plugin.cpp /usr/local/src/slurm-ro-crate-plugin
 RUN cmake -S /usr/local/src/slurm-ro-crate-plugin -B /tmp/plugin-build -DBUILD_TESTING=OFF \
     && cmake --build /tmp/plugin-build \
     && cmake --install /tmp/plugin-build \
