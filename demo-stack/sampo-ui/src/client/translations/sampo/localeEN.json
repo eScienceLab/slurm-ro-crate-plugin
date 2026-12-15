@@ -201,6 +201,38 @@
         "endTime": { "label": "End time" }
       }
     },
+    "modules": {
+        "label": "Modules",
+        "shortDescription": "Environment modules loaded by Slurm jobs.",
+        "properties": {
+          "uri": { "label": "URI" },
+          "name": { "label": "Name" },
+          "version": { "label": "Version" },
+          "usageCount": { "label": "Used by (jobs)" },
+          "usedBy": { "label": "Used by (users)" }
+        }
+      },
+      "executables": {
+        "label": "Executables",
+        "shortDescription": "Executables run by Slurm jobs.",
+        "properties": {
+          "uri": { "label": "URI" },
+         "name": { "label": "Name" },
+          "usageCount": { "label": "Used by (jobs)" },
+          "usedBy": { "label": "Used by (users)" }
+        }
+      },
+      "users": {
+        "label": "Users",
+        "shortDescription": "Users who have run Slurm jobs.",
+        "properties": {
+          "uri": { "label": "URI" },
+          "identifier": { "label": "User ID" },
+          "jobCount": { "label": "Jobs run" },
+          "modulesUsed": { "label": "Modules used" },
+          "executablesUsed": { "label": "Executables used" }
+       }
+      },
     "perspective2": {
       "label": "Perspective 2",
       "facetResultsType": "manuscripts",

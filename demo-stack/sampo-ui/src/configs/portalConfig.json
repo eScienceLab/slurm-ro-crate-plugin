@@ -3,16 +3,12 @@
     "rootUrl": "",
     "perspectives": {
         "searchPerspectives": [
-            "jobs"
+          "jobs",
+          "modules",
+          "executables",
+          "users"
         ],
         "onlyInstancePages": [
-            "manuscripts",
-            "collections",
-            "works",
-            "expressions",
-            "events",
-            "actors",
-            "places"
         ]
     },
     "localeConfig": {
