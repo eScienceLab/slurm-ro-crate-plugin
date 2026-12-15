@@ -21,14 +21,22 @@
                 "pagesize": 20,
                 "sortBy": null,
                 "sortDirection": null
+            },
+            "instanceConfig": {
+                "propertiesQueryBlock": "jobProperties",
+                "localIDAsURI": true,
+                "instancePageResultClasses": {
+                    "instancePageTable": { "tabID": 0, "component": "InstancePageTable", "tabPath": "table", "tabIcon": "CalendarViewDay" }
+                }
             }
         }
     },
     "properties": [
+        { "id": "uri", "valueType": "object", "makeLink": true, "externalLink": false, "sortValues": true, "numberedList": false, "onlyOnInstancePage": true },
         { "id": "identifier", "valueType": "object", "sortValues": true, "numberedList": false },
-        { "id": "name", "valueType": "object", "sortValues": true, "numberedList": false, "minWidth": 250 },
+      { "id": "name", "valueType": "object", "sortValues": true, "numberedList": false, "minWidth": 250, "makeLink": true, "externalLink": false },
         { "id": "startTime", "valueType": "object", "sortValues": true, "numberedList": false },
-        { "id": "endTime", "valueType": "object", "sortValues": true, "numberedList": false }
+      { "id": "endTime", "valueType": "object", "sortValues": true, "numberedList": false }
     ],
     "facets": {}
 }
