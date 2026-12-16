@@ -180,7 +180,7 @@ int slurm_spank_job_prolog(spank_t sp, int ac, char *av[]) {
     }
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: Failed to initialize RO-Crate: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -219,7 +219,7 @@ int slurm_spank_task_init_privileged(spank_t sp, int ac, char *av[]) {
     }
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -235,7 +235,7 @@ int slurm_spank_task_post_fork(spank_t sp, int ac, char *av[]) {
     // Populate manager.crate here
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -248,7 +248,7 @@ int slurm_spank_task_exit(spank_t sp, int ac, char *av[]) {
     // Populate manager.crate here
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -262,7 +262,7 @@ int slurm_spank_exit(spank_t sp, int ac, char *av[]) {
     // Populate manager.crate here
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
   return SLURM_SUCCESS;
 }
@@ -278,7 +278,7 @@ int slurm_spank_job_epilog(spank_t sp, int ac, char *av[]) {
     job.set("endTime", end_time);
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
   return SLURM_SUCCESS;
 }
