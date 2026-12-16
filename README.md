@@ -12,7 +12,7 @@ There is an inventory of the biggest resource users (e.g. based on number of job
 
 ## Prerequisites
 
-* CMake >= 3.10
+* CMake >= 3.24
 * A C++20 compiler
 * Slurm development headers (`libslurm-dev` on Debian/Ubuntu)
 
@@ -20,18 +20,19 @@ There is an inventory of the biggest resource users (e.g. based on number of job
 
 The repository is structured as follows:
 
-slurm-ro-crate-plugin/
--> slurm-ro-crate-plugin.cpp # Source code for the SPANK plugin
--> lib # Bundled third-party headers
--> reference # Reference material for the plugin
--> ./ # Root directory containing README and other configuration files
--> build # Build directory for compiling the plugin (empty by default)
+- **slurm-ro-crate-plugin.cpp** Source code for the SPANK plugin
+- **demo-stack**: A docker compose stack for testing the plugin with a Slurm queue and Sampo-UI web interface
+- **lib** Bundled third-party headers
+- **tests** Integration tests for the plugin
+- **reference** Reference material for the plugin
+- **build** Build directory for compiling the plugin (empty by default)
 
 ## Installation
 To compile the Slurm RO-Crate plugin, follow these steps:
 
 ```bash
-cmake -B build
+cmake -S . -B build
+cmake --build build
 ```
 
 To install the plugin, run the following command:
@@ -45,3 +46,31 @@ Then configure the Slurm instance to load the plugin by adding the following lin
 ```diff
 + required /usr/local/lib/slurm/slurm-ro-crate-plugin.so output_dir=/tmp/spank-crates
 ```
+
+## Demo Stack
+
+The demo stack is a docker compose setup that includes a Slurm workload manager and the Sampo-UI web interface for visualising RO-Crate metadata. To run the demo stack, execute the following command:
+
+```bash
+cd demo-stack
+docker compose up --build -d
+```
+
+To view the Sampo-UI interface, open your web browser and navigate to `http://localhost:3006`. This will be empty at first.
+
+To begin populating the database and visualizing RO-Crate metadata, submit a job to the Slurm queue using the `sbatch` command. Some examples;
+
+```bash
+docker compose exec slurm bash
+> srun hostname 
+> sbatch --wrap=$'module load python'
+```
+
+The RO-Crate metadata will be generated and stored in the output directory. You can then refresh the Sampo-UI interface to see the newly generated metadata.
+
+### Demo stack structure
+
+The demo stack has the following components:
+- **slurm**: The Slurm workload manager, which handles job scheduling and execution.
+- **fuseki**: An Apache Jena Fuseki server that serves as a SPARQL endpoint for storing and querying RO-Crate metadata.
+- **sampo-ui**: A web interface for visualizing RO-Crate metadata stored in the Fuseki server.
