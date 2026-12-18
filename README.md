@@ -64,6 +64,7 @@ To begin populating the database and visualizing RO-Crate metadata, submit a job
 docker compose exec slurm bash
 > srun hostname 
 > sbatch --wrap=$'module load python'
+> sbatch /examples/scripts/primes_R.slurm
 ```
 
 The RO-Crate metadata will be generated and stored in the output directory. You can then refresh the Sampo-UI interface to see the newly generated metadata.
