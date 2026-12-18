@@ -425,17 +425,8 @@ Batch parse_batch_script(const std::string &script_path) {
 
     // Parse the line
     if (!parser.parse(line)) {
-      throw std::runtime_error("Failed to parse batch script line: " + line);
+      continue; // Continue parsing the rest of the script even if one line fails
     }
-  }
-
-  // Print the parsed modules for debugging
-  for (const auto &module : batch.modules) {
-    slurm_debug("slurm_ro_crate_plugin: Parsed module: %s, version: %s", module.name.c_str(), module.version.c_str());
-  }
-
-  for (const auto &exe : batch.executables) {
-    slurm_debug("slurm_ro_crate_plugin: Parsed executable: %s", exe.c_str());
   }
 
   return batch;
