@@ -1,0 +1,32 @@
+{
+    "id": "users",
+    "endpoint": { "url": "http://fuseki:3030/ds/sparql", "useAuth": false, "prefixesFile": "SparqlQueriesPrefixes.js" },
+    "sparqlQueriesFile": "SparqlQueriesUsers.js",
+    "facetClass": "sch:Person",
+    "searchMode": "faceted-search",
+    "defaultActiveFacets": [],
+    "defaultTab": "table",
+    "resultClasses": {
+        "users": {
+            "paginatedResultsConfig": {
+                "tabID": 0, "component": "ResultTable", "tabPath": "table", "tabIcon": "CalendarViewDay",
+                "propertiesQueryBlock": "userProperties", "pagesize": 20, "sortBy": null, "sortDirection": null
+            },
+            "instanceConfig": {
+                "propertiesQueryBlock": "userProperties",
+                "localIDAsURI": true,
+                "instancePageResultClasses": {
+                    "instancePageTable": { "tabID": 0, "component": "InstancePageTable", "tabPath": "table", "tabIcon": "CalendarViewDay" }
+                }
+            }
+        }
+    },
+    "properties": [
+        { "id": "uri", "valueType": "object", "makeLink": true, "externalLink": false, "sortValues": true, "numberedList": false, "onlyOnInstancePage": true },
+        { "id": "identifier", "valueType": "object", "sortValues": true, "numberedList": false, "makeLink": true, "externalLink": false },
+        { "id": "jobCount", "valueType": "object", "sortValues": true, "numberedList": false },
+        { "id": "modulesUsed", "valueType": "object", "makeLink": true, "externalLink": false, "sortValues": true, "numberedList": true, "onlyOnInstancePage": true },
+        { "id": "executablesUsed", "valueType": "object", "makeLink": true, "externalLink": false, "sortValues": true, "numberedList": true, "onlyOnInstancePage": true }
+    ],
+    "facets": {}
+}

@@ -162,7 +162,7 @@ int slurm_spank_job_prolog(spank_t sp, int ac, char *av[]) {
       rootData.set("license", "https://spdx.org/licenses/CC0-1.0", ValueType::Reference);
 
       // Add the agent entity to the crate
-      Entity& agent = manager.crate.addEntity("#agent-" + std::to_string(uid), {"Person"});
+      Entity& agent = manager.crate.addEntity("urn:agent:" + std::to_string(uid), {"Person"});
       agent.set("identifier", std::to_string(uid));
 
       // Add the job entity to the crate
@@ -180,7 +180,7 @@ int slurm_spank_job_prolog(spank_t sp, int ac, char *av[]) {
     }
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: Failed to initialize RO-Crate: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -219,7 +219,7 @@ int slurm_spank_task_init_privileged(spank_t sp, int ac, char *av[]) {
     }
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -235,7 +235,7 @@ int slurm_spank_task_post_fork(spank_t sp, int ac, char *av[]) {
     // Populate manager.crate here
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -248,7 +248,7 @@ int slurm_spank_task_exit(spank_t sp, int ac, char *av[]) {
     // Populate manager.crate here
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
 
   return SLURM_SUCCESS;
@@ -262,7 +262,7 @@ int slurm_spank_exit(spank_t sp, int ac, char *av[]) {
     // Populate manager.crate here
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
   return SLURM_SUCCESS;
 }
@@ -278,7 +278,7 @@ int slurm_spank_job_epilog(spank_t sp, int ac, char *av[]) {
     job.set("endTime", end_time);
   } catch (const std::exception &e) {
     slurm_error("slurm_ro_crate_plugin: %s", e.what());
-    return SLURM_ERROR;
+    return SLURM_SUCCESS; // plugin must not drain the node - log and continue
   }
   return SLURM_SUCCESS;
 }
@@ -425,17 +425,8 @@ Batch parse_batch_script(const std::string &script_path) {
 
     // Parse the line
     if (!parser.parse(line)) {
-      throw std::runtime_error("Failed to parse batch script line: " + line);
+      continue; // Continue parsing the rest of the script even if one line fails
     }
-  }
-
-  // Print the parsed modules for debugging
-  for (const auto &module : batch.modules) {
-    slurm_debug("slurm_ro_crate_plugin: Parsed module: %s, version: %s", module.name.c_str(), module.version.c_str());
-  }
-
-  for (const auto &exe : batch.executables) {
-    slurm_debug("slurm_ro_crate_plugin: Parsed executable: %s", exe.c_str());
   }
 
   return batch;
@@ -445,7 +436,7 @@ void add_batch_to_crate(ROCrate &crate, const Batch &batch, Entity &job) {
   // Modules
   for (const auto &module : batch.modules) {
     // Create a unique identifier for the module entity based on its name and version
-    std::string module_id = "#module_" + module.name +
+    std::string module_id = "urn:module:" + module.name +
                              (module.version.empty() ? "" : ("_" + module.version));
 
     // Check if the module entity already exists in the crate, and if not, create it
@@ -464,6 +455,9 @@ void add_batch_to_crate(ROCrate &crate, const Batch &batch, Entity &job) {
 
       // Module URL (unknown, so placeholder)
       module_entity.set("url", "about:blank", ValueType::Reference);
+
+      // Application type
+      module_entity.set("applicationCategory", "module");
     }
 
     job.set("instrument", crate.getEntity(module_id));
@@ -472,7 +466,7 @@ void add_batch_to_crate(ROCrate &crate, const Batch &batch, Entity &job) {
   // Executables
   for (const auto &exe : batch.executables) {
     // Create a unique identifier for the executable entity based on its name
-    std::string exe_id = "#executable_" + exe;
+    std::string exe_id = "urn:tool:" + exe;
 
     // Check if the executable entity already exists in the crate, and if not, create it
     if (!crate.hasEntity(exe_id)) {
@@ -486,6 +480,9 @@ void add_batch_to_crate(ROCrate &crate, const Batch &batch, Entity &job) {
 
       // Executable URL (unknown, so placeholder)
       exe_entity.set("url", "about:blank", ValueType::Reference);
+
+      // Application type
+      exe_entity.set("applicationCategory", "executable");
     }
 
     job.set("instrument", crate.getEntity(exe_id));

@@ -1,0 +1,52 @@
+secrets:
+  fuseki_admin_password:
+    file: ./fuseki_admin_password.txt
+
+services:
+  slurm:
+    build:
+      context: ..
+      dockerfile: demo-stack/Dockerfile.slurm
+      args:
+        SLURM_VERSION: 26.05.6
+        ROCKY_VERSION: 10
+    hostname: slurmctl
+    container_name: slurm-ro-crate-demo
+    init: true
+    secrets:
+      - fuseki_admin_password
+    volumes:
+      - mysql_store:/var/lib/mysql
+      - slurm_logs:/var/log/slurm
+      - slurm_data:/data
+      - crates:/var/lib/slurm-ro-crate/crates
+      - ./examples/scripts:/examples/scripts
+      - ./examples/src:/examples/src
+      - ./examples/modulefiles:/usr/share/Modules/modulefiles/
+    ports:
+      - "2222:22"
+      
+  fuseki:
+    image: stain/jena-fuseki
+    environment:
+      ADMIN_PASSWORD: ${FUSEKI_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./fusekiConfig.ttl:/fuseki/config.ttl
+    ports:
+      - "3030:3030"
+
+  sampo-ui:
+    build:
+      context: ./sampo-ui
+      args:
+        API_URL: http://localhost:3006/api/v1
+    depends_on:
+      - fuseki
+    ports:
+      - "3006:3001"
+      
+volumes:
+  mysql_store:
+  slurm_logs:
+  slurm_data:
+  crates:

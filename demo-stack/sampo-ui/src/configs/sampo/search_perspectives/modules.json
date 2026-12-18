@@ -1,0 +1,32 @@
+{
+    "id": "modules",
+    "endpoint": { "url": "http://fuseki:3030/ds/sparql", "useAuth": false, "prefixesFile": "SparqlQueriesPrefixes.js" },
+    "sparqlQueriesFile": "SparqlQueriesModules.js",
+    "facetClass": "sch:SoftwareApplication",
+    "searchMode": "faceted-search",
+    "defaultActiveFacets": [],
+    "defaultTab": "table",
+    "resultClasses": {
+        "modules": {
+            "paginatedResultsConfig": {
+                "tabID": 0, "component": "ResultTable", "tabPath": "table", "tabIcon": "CalendarViewDay",
+                "propertiesQueryBlock": "moduleProperties", "pagesize": 20, "sortBy": null, "sortDirection": null
+            },
+            "instanceConfig": {
+                "propertiesQueryBlock": "moduleProperties",
+                "localIDAsURI": true,
+                "instancePageResultClasses": {
+                    "instancePageTable": { "tabID": 0, "component": "InstancePageTable", "tabPath": "table", "tabIcon": "CalendarViewDay" }
+                }
+            }
+        }
+    },
+    "properties": [
+        { "id": "uri", "valueType": "object", "makeLink": true, "externalLink": false, "sortValues": true, "numberedList": false, "onlyOnInstancePage": true },
+        { "id": "name", "valueType": "object", "sortValues": true, "numberedList": false, "minWidth": 250, "makeLink": true, "externalLink": false },
+        { "id": "version", "valueType": "object", "sortValues": true, "numberedList": false },
+        { "id": "usageCount", "valueType": "object", "sortValues": true, "numberedList": false },
+        { "id": "usedBy", "valueType": "object", "makeLink": true, "externalLink": false, "sortValues": true, "numberedList": true, "onlyOnInstancePage": true }
+    ],
+    "facets": {}
+}
