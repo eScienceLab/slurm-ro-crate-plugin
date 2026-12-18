@@ -1,0 +1,2 @@
+#%Module1.0
+setenv GCC_VERSION 9.3.0

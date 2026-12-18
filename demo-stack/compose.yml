@@ -20,6 +20,9 @@ services:
       - slurm_logs:/var/log/slurm
       - slurm_data:/data
       - crates:/var/lib/slurm-ro-crate/crates
+      - ./examples/scripts:/examples/scripts
+      - ./examples/src:/examples/src
+      - ./examples/modulefiles:/usr/share/Modules/modulefiles/
     ports:
       - "2222:22"
       
